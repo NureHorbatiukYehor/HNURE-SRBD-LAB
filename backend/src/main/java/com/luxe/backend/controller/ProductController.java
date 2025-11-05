@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Stack;
 
 @RestController
 @RequestMapping("api/products")
@@ -37,6 +38,10 @@ public class ProductController {
         else {
             return ResponseEntity.ok(product.get());
         }
+    }
 
+    @GetMapping("/test1")
+    public String test() {
+        return "test1";
     }
 }

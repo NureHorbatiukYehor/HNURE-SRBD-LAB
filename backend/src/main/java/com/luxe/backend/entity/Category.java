@@ -9,6 +9,11 @@ import java.util.Set;
 @Table(name="categories")
 public class Category {
 
+
+    public Category() {
+
+    }
+
     @Id
     @Column(name = "category_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,8 +26,27 @@ public class Category {
     @OneToMany(mappedBy = "categoryId")
     private Set<Product> products;
 
+    public Integer getCategoryId() {
+        return categoryId;
+    }
 
-    public Category() {
+    public void setCategoryId(Integer categoryId) {
+        this.categoryId = categoryId;
+    }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }
