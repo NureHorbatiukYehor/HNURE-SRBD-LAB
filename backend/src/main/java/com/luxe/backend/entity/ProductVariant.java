@@ -1,0 +1,72 @@
+package com.luxe.backend.entity;
+
+import jakarta.persistence.*;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "productvariants")
+public class ProductVariant {
+
+    public ProductVariant() {
+
+    }
+
+    @Id
+    @Column(name="variant_id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer variantId;
+
+    @ManyToOne
+    @JoinColumn(name="product_id")
+    private Product product;
+
+    private String size;
+
+    private String color;
+
+    @Column(name = "sku_variant")
+    private String skuVariant;
+
+    private BigDecimal price;
+
+    @Column(name = "stock_quantity")
+    private int stockQuantity;
+
+    public Integer getVariantId() {
+        return variantId;
+    }
+
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public String getSkuVariant() {
+        return skuVariant;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public int getStockQuantity() {
+        return stockQuantity;
+    }
+
+    public void setStockQuantity(int stockQuantity) {
+        this.stockQuantity = stockQuantity;
+    }
+}
