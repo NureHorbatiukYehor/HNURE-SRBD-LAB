@@ -2,6 +2,8 @@ package com.luxe.backend.entity;
 
 import jakarta.persistence.*;
 
+import java.util.Set;
+
 @Entity
 @Table(name="customers")
 public class Customer {
@@ -28,7 +30,8 @@ public class Customer {
     @Column(name = "shipping_address")
     private String shippingAddress;
 
-
+    @OneToMany(mappedBy = "customer")
+    private Set<Order> orders;
 
 
 
