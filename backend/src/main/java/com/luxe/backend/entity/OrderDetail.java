@@ -12,6 +12,9 @@ public class OrderDetail {
 
     }
 
+    @EmbeddedId
+    private OrderDetailId orderDetailId;
+
     @ManyToOne
     @JoinColumn(name="variant_id")
     private ProductVariant productVariant;
