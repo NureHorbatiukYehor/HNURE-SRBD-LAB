@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 @Table(name = "productvariants")
 public class ProductVariant {
 
-    public ProductVariant() {
+    protected ProductVariant() {
 
     }
 

@@ -2,12 +2,14 @@ package com.luxe.backend.entity;
 
 import jakarta.persistence.*;
 
+import java.util.Set;
+
 @Entity
 @Table(name="Products")
 public class Product {
 
 
-    public Product() {
+    protected Product() {
 
     }
 
@@ -25,22 +27,18 @@ public class Product {
 
     @ManyToOne
     @JoinColumn(name = "category_id")
-    private Category categoryId;
+    private Category category;
+
+
+    @OneToMany(mappedBy = "product_id")
+    private Set<ProductVariant> productVariants;
 
     public Integer getProductId() {
         return productId;
     }
 
-    public void setProductId(Integer productId) {
-        this.productId = productId;
-    }
-
     public String getSkuBase() {
         return skuBase;
-    }
-
-    public void setSkuBase(String skuBase) {
-        this.skuBase = skuBase;
     }
 
     public String getName() {
@@ -59,11 +57,11 @@ public class Product {
         this.description = description;
     }
 
-    public Category getCategoryId() {
-        return categoryId;
+    public Category getCategory() {
+        return category;
     }
 
-    public void setCategoryId(Category categoryId) {
-        this.categoryId = categoryId;
+    public void setCategory(Category categoryId) {
+        this.category = categoryId;
     }
 }
