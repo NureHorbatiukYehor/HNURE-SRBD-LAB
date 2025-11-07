@@ -30,7 +30,7 @@ public class Product {
     private Category category;
 
 
-    @OneToMany(mappedBy = "product_id")
+    @OneToMany(mappedBy = "product")
     private Set<ProductVariant> productVariants;
 
     public Integer getProductId() {

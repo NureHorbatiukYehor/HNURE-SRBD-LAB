@@ -36,7 +36,7 @@ public class ProductVariant {
     @Column(name = "stock_quantity")
     private int stockQuantity;
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "productVariant")
     private Set<OrderDetail> orderDetails;
 
     public Integer getVariantId() {
