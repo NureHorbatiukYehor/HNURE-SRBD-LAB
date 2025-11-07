@@ -1,8 +1,8 @@
 package com.luxe.backend.service;
 
 import com.luxe.backend.entity.Product;
-import com.luxe.backend.interfaces.IProductService;
 import com.luxe.backend.interfaces.ProductRepository;
+import com.luxe.backend.interfaces.ProductServiceInterface;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ProductService implements IProductService {
+public class ProductService implements ProductServiceInterface {
 
     private final ProductRepository productRepository;
 
