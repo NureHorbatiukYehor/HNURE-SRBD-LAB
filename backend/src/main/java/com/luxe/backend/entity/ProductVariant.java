@@ -3,6 +3,7 @@ package com.luxe.backend.entity;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.util.Set;
 
 @Entity
 @Table(name = "productvariants")
@@ -34,6 +35,9 @@ public class ProductVariant {
 
     @Column(name = "stock_quantity")
     private int stockQuantity;
+
+    @OneToMany(mappedBy = "product")
+    private Set<OrderDetail> orderDetails;
 
     public Integer getVariantId() {
         return variantId;
