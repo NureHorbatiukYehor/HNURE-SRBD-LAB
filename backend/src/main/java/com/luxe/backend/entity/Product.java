@@ -18,7 +18,7 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer productId;
 
-    @Column(name="sku_base")
+    @Column(name="sku_base", length = 50)
     private String skuBase;
 
     private String name;

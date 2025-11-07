@@ -21,11 +21,13 @@ public class ProductVariant {
     @JoinColumn(name="product_id")
     private Product product;
 
+    @Column(length = 20)
     private String size;
 
+    @Column(length = 50)
     private String color;
 
-    @Column(name = "sku_variant")
+    @Column(name = "sku_variant", length = 70)
     private String skuVariant;
 
     private BigDecimal price;
