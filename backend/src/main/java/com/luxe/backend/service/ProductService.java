@@ -1,7 +1,7 @@
 package com.luxe.backend.service;
 
 import com.luxe.backend.entity.Product;
-import com.luxe.backend.interfaces.ProductRepository;
+import com.luxe.backend.interfaces.repositories.ProductRepository;
 import com.luxe.backend.interfaces.ProductServiceInterface;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,5 +28,7 @@ public class ProductService implements ProductServiceInterface {
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
+
+
 
 }
