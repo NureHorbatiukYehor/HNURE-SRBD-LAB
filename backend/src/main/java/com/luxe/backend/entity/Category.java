@@ -19,11 +19,12 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer categoryId;
 
+    @Column(length = 100)
     private String name;
 
     private String description;
 
-    @OneToMany(mappedBy = "categoryId")
+    @OneToMany(mappedBy = "category")
     private Set<Product> products;
 
     public Integer getCategoryId() {
