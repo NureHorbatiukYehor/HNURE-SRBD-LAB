@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -12,6 +13,14 @@ import java.util.Set;
 public class Order {
     protected Order() {
 
+    }
+
+    public Order(BigDecimal totalAmount, Customer customer, Set<OrderDetail> orderDetails) {
+        this.orderDate = LocalDate.now();
+        this.orderStatus = OrderStatus.New;
+        this.totalAmount = totalAmount;
+        this.customer = customer;
+        this.orderDetails = orderDetails;
     }
 
     @Id
