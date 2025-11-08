@@ -16,11 +16,9 @@ public class OrderDetail {
     private OrderDetailId orderDetailId;
 
     @ManyToOne
-    @JoinColumn(name="variant_id")
     private ProductVariant productVariant;
 
     @ManyToOne
-    @JoinColumn(name="order_id")
     private Order order;
 
     private Integer quantity;
